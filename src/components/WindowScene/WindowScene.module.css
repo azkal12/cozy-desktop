@@ -1,0 +1,108 @@
+.wrap {
+  background: transparent;
+}
+
+.windowBtn {
+  cursor: pointer;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 540px;
+  border-radius: 150px 150px 6px 6px;
+  filter: drop-shadow(2px 10px 12px rgba(110, 66, 16, 0.35));
+  transition: filter 240ms var(--ease);
+}
+
+.windowBtn:hover {
+  filter: drop-shadow(2px 18px 18px rgba(110, 66, 16, 0.42));
+}
+
+.svg {
+  width: 300px;
+  height: 540px;
+  display: block;
+}
+
+.plant {
+  position: absolute;
+  left: 174px;
+  top: 210px;
+  width: 200px;
+  height: 380px;
+  overflow: visible;
+  cursor: pointer;
+  /* only the painted plant/pot is clickable, not its transparent box over the window */
+  pointer-events: none;
+  filter: drop-shadow(2px 8px 10px rgba(110, 66, 16, 0.35));
+  transition: transform 220ms var(--ease);
+  transform-origin: 60% 90%;
+}
+
+.plant g {
+  pointer-events: auto;
+}
+
+.plant:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.tag {
+  position: absolute;
+  left: -2px;
+  top: 474px;
+  height: 40px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+  transform: rotate(-3deg);
+}
+
+.tagText {
+  min-width: 128px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  padding-bottom: 3px;
+  color: var(--orange-deep);
+  display: grid;
+  place-items: center;
+  transition: background-color 160ms var(--ease);
+}
+
+.arrow:hover {
+  background: rgba(242, 140, 69, 0.15);
+}
+
+.rain {
+  /* stepped (≈20 fps): SVG children repaint on the main thread, so no 60 fps loop here */
+  animation: rain 0.9s steps(18) infinite;
+}
+
+@keyframes rain {
+  from { transform: translate(0, -40px); }
+  to { transform: translate(-10px, 40px); }
+}
+
+.stars circle {
+  animation: twinkle 3s steps(6) infinite; /* a gentle 2 fps twinkle */
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}

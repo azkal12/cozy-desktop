@@ -1,0 +1,172 @@
+/*
+ * Cat motion = transform/opacity on small SVG groups.
+ * SVG sub-element animations are repainted on the CPU, so every loop runs "sprite
+ * style" with steps(), and all of them step on ONE shared grid: 200 ms while resting
+ * (5 fps) and 100 ms while active (10 fps). Unsynchronised steps would each cause a
+ * separate repaint + full-screen composite (measured ≈20% of a core as a 1080p
+ * wallpaper); aligned, the whole cat costs one frame per grid tick.
+ */
+
+.sprite {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.sprite g {
+  transform-box: view-box;
+}
+
+/* ---------- idle: breathing, tail sway, blinking ---------- */
+.body {
+  animation: breathe 3.6s steps(18) infinite;
+}
+
+.tail {
+  animation: tail 3.2s steps(16) infinite alternate;
+}
+
+/* blink is a short discrete event — only 3 visual changes per cycle */
+.eyes {
+  animation: blink 5.2s steps(1, end) infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.03); }
+}
+
+@keyframes tail {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(9deg); }
+}
+
+@keyframes blink {
+  0% { transform: scaleY(1); }
+  96.15% { transform: scaleY(0.08); } /* closes at 5.0 s for 0.2 s — on the shared 200 ms grid */
+  100% { transform: scaleY(0.08); }
+}
+
+/* look: a little head tilt */
+.p_look .head {
+  animation: tilt 2.4s steps(12) infinite alternate;
+}
+
+@keyframes tilt {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(3deg); }
+}
+
+/* sad: slower, tail down */
+.p_sad .body {
+  animation-duration: 4.8s;
+  animation-timing-function: steps(24);
+}
+.p_sad .tail {
+  animation: none;
+  transform: rotate(14deg);
+}
+
+/* happy: three little hops (short-lived, full frame rate is fine) */
+.p_happy {
+  animation: hop 0.6s ease-out 3;
+}
+
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-14px); }
+}
+
+/* groom: paw goes up and down, head nods */
+.lick {
+  animation: lick 0.9s steps(9) infinite;
+}
+.p_groom .head {
+  animation: nod 0.9s steps(9) infinite;
+}
+
+@keyframes lick {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg) translateY(-3px); }
+}
+
+@keyframes nod {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+/* play: paw swipe */
+.swipe {
+  animation: swipe 0.7s steps(7) infinite;
+}
+.p_play .tail {
+  animation-duration: 0.7s;
+  animation-timing-function: steps(7);
+}
+
+@keyframes swipe {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-38deg) translate(4px, -4px); }
+}
+
+/* eat: head bobs into the bowl */
+.eatHead {
+  animation: bob-eat 0.8s steps(8) infinite;
+}
+
+@keyframes bob-eat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* sleep: slow breathing */
+.breathe {
+  animation: sleep-breathe 4.4s steps(22) infinite;
+}
+
+@keyframes sleep-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 1.07); }
+}
+
+/* walk: alternating legs + body bob (a classic 10 fps walk cycle) */
+.legA {
+  animation: step 0.5s steps(5) infinite alternate;
+}
+.legB {
+  animation: step 0.5s steps(5) infinite alternate-reverse;
+}
+.bob {
+  animation: walk-bob 0.3s steps(3) infinite alternate;
+}
+.walkTail {
+  animation: tail 0.8s steps(8) infinite alternate;
+}
+
+@keyframes step {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(22deg); }
+}
+
+@keyframes walk-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2.5px); }
+}
+
+/* stretch: a long, slow stretch */
+.stretchAll {
+  animation: stretch 2.6s steps(13) infinite;
+}
+
+@keyframes stretch {
+  0%, 100% { transform: scaleX(0.96); }
+  50% { transform: scaleX(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite *,
+  .p_happy {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,102 @@
+.widget {
+  position: absolute;
+  box-shadow: var(--shadow-paper);
+  transition: box-shadow 260ms var(--ease);
+  cursor: grab;
+  touch-action: none;
+}
+
+.widget:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.widget.bare,
+.widget.bare:hover,
+.widget.bare.active {
+  box-shadow: none !important;
+}
+
+/* buttons/inputs inside keep their own cursor */
+.widget :is(button, input, textarea, select, a, [data-no-drag]) {
+  cursor: pointer;
+}
+.widget :is(input, textarea) {
+  cursor: text;
+}
+
+.active {
+  cursor: grabbing;
+  box-shadow: 0 6px 8px rgba(118, 84, 58, 0.16), 0 34px 48px -10px rgba(110, 66, 16, 0.5) !important;
+}
+
+/* dashed "drop zone" outline while dragging */
+.active::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 20px;
+  border: 2.5px dashed rgba(255, 251, 241, 0.9);
+  pointer-events: none;
+}
+
+.blocked::before {
+  border-color: #D9483B;
+  background: rgba(217, 72, 59, 0.06);
+}
+
+.blockedTag {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: #D9483B;
+  color: #FFFBF1;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* sidebar "focus" pulse */
+.highlighted::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 22px;
+  border: 3px dashed rgba(255, 251, 241, 0.95);
+  pointer-events: none;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* corner resize grip — shows on hover */
+.resize {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: nwse-resize !important;
+  opacity: 0;
+  transition: opacity 200ms var(--ease), background-color 200ms var(--ease);
+  background:
+    linear-gradient(135deg, transparent 45%, rgba(74, 54, 38, 0.45) 45% 52%, transparent 52% 64%, rgba(74, 54, 38, 0.45) 64% 71%, transparent 71%);
+  z-index: 5;
+}
+
+.widget:hover .resize,
+.active .resize {
+  opacity: 1;
+}
+
+.resize:hover {
+  background-color: rgba(255, 251, 241, 0.6);
+}

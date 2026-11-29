@@ -1,0 +1,90 @@
+{
+  "name": "cozy-desktop",
+  "version": "1.1.0",
+  "description": "Cozy Desktop — papan produktivitas bergaya scrapbook dengan kucing virtual.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/ensure-electron.js",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && vite build -c vite.wallpaper.config.ts",
+    "app": "electron .",
+    "start": "npm run build && electron .",
+    "capture": "electron . --capture=screenshots/board.png --size=1920x1080",
+    "icons": "electron scripts/make-icons.js",
+    "test:e2e": "node tests/e2e-persistence.mjs",
+    "test:qa": "node tests/qa.mjs",
+    "dist": "npm run build && electron-builder --win nsis portable --x64 && node scripts/finalize-release.mjs",
+    "build:wallpaper": "vite build -c vite.wallpaper.config.ts",
+    "test:wallpaper": "node tests/wallpaper.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/nunito": "5.3.0",
+    "@fontsource/patrick-hand": "5.3.0",
+    "@fontsource/quicksand": "5.3.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "framer-motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  },
+  "author": "Cozy Desktop",
+  "build": {
+    "appId": "com.cozydesktop.app",
+    "productName": "Cozy Desktop",
+    "copyright": "Cozy Desktop",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "electron/**",
+      "dist/**",
+      "assets/icon.png",
+      "assets/tray.png",
+      "assets/tray@2x.png",
+      "package.json",
+      "dist-wallpaper/**"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "id",
+      "en-US"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cozy Desktop",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "id_ID",
+        "en_US"
+      ],
+      "language": "1057",
+      "artifactName": "Cozy-Desktop-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Cozy-Desktop-Portable-${version}.${ext}"
+    }
+  }
+}

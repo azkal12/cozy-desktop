@@ -1,0 +1,146 @@
+/* Cozy Desktop — design tokens & base styles */
+
+:root {
+  --mustard: #E9B83F;
+  --golden: #F2C94C;
+  --cream: #FFF4DC;
+  --paper: #FFFBF1;
+  --orange: #F28C45;
+  --orange-deep: #D96F2E;
+  --pink: #F2B5B5;
+  --sky: #A9D6E5;
+  --sky-deep: #6FA9BE;
+  --sage: #AFC4A5;
+  --sage-deep: #7F9C76;
+  --brown: #76543A;
+  --ink: #4A3626;
+  --ink-soft: #8C735E;
+
+  --font-hand: 'Patrick Hand', 'Ink Free', cursive;
+  --font-ui: 'Nunito', 'Segoe UI', sans-serif;
+  --font-label: 'Quicksand', 'Nunito', sans-serif;
+
+  --shadow-paper: 0 2px 2px rgba(118, 84, 58, 0.12), 0 10px 22px -6px rgba(110, 66, 16, 0.35);
+  --shadow-lift: 0 4px 4px rgba(118, 84, 58, 0.12), 0 22px 34px -8px rgba(110, 66, 16, 0.42);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* board theme (pegboard dots + light falloff) */
+  --dot-hi: rgba(255, 236, 170, 0.55);
+  --dot-lo: rgba(140, 92, 24, 0.38);
+  --glow-fade: rgba(242, 201, 76, 0);
+  --shade: 110, 66, 16;
+}
+
+/* ---------- board themes (Phase 6): only the board changes, the paper stays ---------- */
+:root[data-theme='pink'] {
+  --mustard: #E8A6A3;
+  --golden: #F3BFB8;
+  --dot-hi: rgba(255, 232, 228, 0.55);
+  --dot-lo: rgba(150, 72, 72, 0.32);
+  --glow-fade: rgba(243, 191, 184, 0);
+  --shade: 120, 50, 52;
+}
+
+:root[data-theme='sage'] {
+  --mustard: #A3BA8E;
+  --golden: #BDD0A8;
+  --dot-hi: rgba(240, 248, 226, 0.5);
+  --dot-lo: rgba(66, 92, 56, 0.34);
+  --glow-fade: rgba(189, 208, 168, 0);
+  --shade: 52, 74, 40;
+}
+
+:root[data-theme='vanilla'] {
+  --mustard: #EBD3A2;
+  --golden: #F6E5BE;
+  --dot-hi: rgba(255, 250, 232, 0.62);
+  --dot-lo: rgba(150, 112, 62, 0.3);
+  --glow-fade: rgba(246, 229, 190, 0);
+  --shade: 120, 88, 46;
+}
+
+:root[data-theme='orange'] {
+  --mustard: #EB9650;
+  --golden: #F5B26C;
+  --dot-hi: rgba(255, 226, 190, 0.5);
+  --dot-lo: rgba(140, 66, 18, 0.36);
+  --glow-fade: rgba(245, 178, 108, 0);
+  --shade: 118, 56, 14;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--mustard);
+  transition: background-color 600ms var(--ease);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(242, 140, 69, 0.55);
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  user-select: text;
+}
+
+::selection {
+  background: rgba(242, 201, 76, 0.6);
+}
+
+/* app in the background / minimised: freeze decorative loops (see lib/activity.ts) */
+:root[data-idle] *,
+:root[data-idle] *::before,
+:root[data-idle] *::after {
+  animation-play-state: paused !important;
+}
+
+/* wallpaper motion levels (Lively → Customise → "animasi") */
+:root[data-motion='hemat'] *:not([data-pose], [data-pose] *),
+:root[data-motion='hemat'] *:not([data-pose], [data-pose] *)::before,
+:root[data-motion='hemat'] *:not([data-pose], [data-pose] *)::after,
+:root[data-motion='minimal'] *,
+:root[data-motion='minimal'] *::before,
+:root[data-motion='minimal'] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

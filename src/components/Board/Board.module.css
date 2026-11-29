@@ -1,0 +1,111 @@
+/* Mustard dotted board that fills the whole window; the composition sits centred on it. */
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--mustard);
+  background-image:
+    radial-gradient(circle at 50% 58%, var(--dot-hi) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 50% 50%, var(--dot-lo) 0 2.7px, transparent 3.3px),
+    radial-gradient(ellipse 75% 70% at 46% 38%, var(--golden) 0%, var(--glow-fade) 75%);
+  background-size: 30px 30px, 30px 30px, 100% 100%;
+  background-position: center, center, center;
+}
+
+.canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 50% 50%;
+  animation: settle 700ms var(--ease) both;
+}
+
+/* warm light from the top-left + soft edge falloff */
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 20%, rgba(255, 240, 200, 0.18), rgba(255, 240, 200, 0) 70%),
+    radial-gradient(ellipse 95% 90% at 50% 45%, rgba(var(--shade), 0) 62%, rgba(var(--shade), 0.22) 100%);
+}
+
+.ambience {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms var(--ease), background 900ms var(--ease);
+}
+
+.pagi {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 55% 45% at 88% 30%, rgba(255, 250, 225, 0.2), rgba(255, 250, 225, 0) 70%),
+    linear-gradient(180deg, rgba(255, 252, 235, 0.12), rgba(255, 252, 235, 0));
+}
+
+.mendung {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 25%, rgba(235, 240, 245, 0.12), rgba(235, 240, 245, 0) 70%),
+    linear-gradient(180deg, rgba(150, 160, 170, 0.14), rgba(150, 160, 170, 0.08));
+}
+
+.senja {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 80% 70% at 85% 70%, rgba(255, 170, 120, 0.16), rgba(255, 170, 120, 0) 70%),
+    linear-gradient(180deg, rgba(255, 190, 120, 0), rgba(255, 160, 90, 0.07));
+}
+
+.hujan {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 28% 26% at 47% 18%, rgba(255, 210, 140, 0.12), rgba(255, 210, 140, 0) 70%),
+    linear-gradient(180deg, rgba(80, 110, 135, 0.2), rgba(70, 95, 120, 0.16));
+}
+
+.malam {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 30% 30% at 47% 18%, rgba(255, 200, 120, 0.2), rgba(255, 200, 120, 0) 70%),
+    radial-gradient(ellipse 22% 26% at 86% 62%, rgba(200, 215, 255, 0.1), rgba(200, 215, 255, 0) 70%),
+    linear-gradient(180deg, rgba(40, 40, 80, 0.3), rgba(30, 30, 60, 0.34));
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 1.2 -.2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@keyframes settle {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.modalRoot > * {
+  pointer-events: auto;
+}
+
+.dragStrip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 140px; /* leave the window buttons (minimise / maximise / close) alone */
+  height: 14px;
+  z-index: 3;
+  -webkit-app-region: drag;
+  app-region: drag;
+}

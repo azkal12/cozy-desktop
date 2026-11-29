@@ -1,0 +1,74 @@
+/* "waiting for the app" card — shown before the board while the wallpaper connects */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #E9B83F;
+}
+
+.cozy-wait {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: #E9B83F;
+  background-image:
+    radial-gradient(circle at 50% 58%, rgba(255, 236, 170, 0.55) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 50% 50%, rgba(140, 92, 24, 0.38) 0 2.7px, transparent 3.3px);
+  background-size: 30px 30px;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  color: #4A3626;
+}
+
+.cozy-wait-card {
+  position: relative;
+  width: min(560px, 86vw);
+  padding: 34px 40px 30px;
+  border-radius: 10px 10px 26px 10px;
+  background: #FFFBF1;
+  box-shadow: 0 2px 2px rgba(118, 84, 58, 0.12), 0 18px 34px -8px rgba(110, 66, 16, 0.42);
+  transform: rotate(-1.2deg);
+  text-align: center;
+}
+
+.cozy-wait-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 120px;
+  height: 30px;
+  margin-left: -60px;
+  background: rgba(242, 181, 181, 0.85);
+  transform: rotate(-4deg);
+}
+
+.cozy-wait-cat {
+  display: grid;
+  place-items: center;
+}
+
+.cozy-wait h1 {
+  margin: 8px 0 10px;
+  font-family: 'Patrick Hand', 'Ink Free', cursive;
+  font-weight: 400;
+  font-size: 34px;
+}
+
+.cozy-wait p {
+  margin: 6px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cozy-wait small {
+  color: #8C735E;
+}
+
+.cozy-wait-error .cozy-wait-tape {
+  background: rgba(217, 72, 59, 0.55);
+}
+
+.cozy-wait-ask .cozy-wait-tape {
+  background: rgba(175, 196, 165, 0.9);
+}

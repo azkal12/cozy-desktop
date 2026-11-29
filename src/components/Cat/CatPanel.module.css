@@ -1,0 +1,261 @@
+.top {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.portrait {
+  flex: none;
+  width: 190px;
+  height: 170px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 60%, #FCE3B0, #F2C94C);
+  padding: 10px 6px 4px;
+  transform: rotate(-2deg);
+  box-shadow: var(--shadow-paper);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nameRow span {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.nameRow input {
+  flex: 1;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px solid #EFE0C6;
+  padding: 0 12px;
+  background: #FFFFFF;
+  font-family: var(--font-hand);
+  font-size: 24px;
+  outline: none;
+}
+
+.nameRow input:focus {
+  border-color: var(--orange);
+}
+
+.mood {
+  margin: 8px 0 6px;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  color: var(--ink-soft);
+}
+
+.mood b {
+  font-weight: 400;
+  color: var(--orange-deep);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 74px 1fr 110px;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+}
+
+.barLabel {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.track {
+  height: 12px;
+  border-radius: 6px;
+  background: #F1E3CB;
+  overflow: hidden;
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.barValue {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 2px solid #EFE0C6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 14px;
+  transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.actions button:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.section {
+  margin-top: 18px;
+}
+
+.section h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--ink-soft);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border-radius: 18px;
+  border: 2px solid #EFE0C6;
+  background: var(--cream);
+  font-family: var(--font-hand);
+  font-size: 20px;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--orange);
+}
+
+.chipOn {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #FFFBF1;
+}
+
+.coats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.coat {
+  padding: 8px 6px 6px;
+  border-radius: 16px;
+  border: 2px solid #EFE0C6;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.coat:hover {
+  transform: translateY(-2px);
+  border-color: var(--orange);
+}
+
+.coatOn {
+  border-color: var(--orange);
+  background: #FDE7CF;
+}
+
+.coatSprite {
+  width: 100px !important;
+  height: 86px !important;
+}
+
+/* previews stay still */
+.coatSprite * {
+  animation: none !important;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: #E3D3B8;
+  transition: background-color 180ms var(--ease);
+  flex: none;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 180ms var(--ease);
+}
+
+.toggle input:checked + .switch {
+  background: var(--sage-deep);
+}
+
+.toggle input:checked + .switch::after {
+  transform: translateX(18px);
+}
+
+.toggle input:focus-visible + .switch {
+  outline: 3px solid rgba(242, 140, 69, 0.55);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}

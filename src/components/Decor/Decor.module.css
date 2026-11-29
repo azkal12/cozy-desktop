@@ -1,0 +1,26 @@
+.decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.interactive {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: filter 200ms var(--ease);
+}
+
+.interactive:hover {
+  filter: brightness(1.06) drop-shadow(0 0 6px rgba(255, 244, 220, 0.8));
+}
+
+/* Flame and glow are intentionally static: animating inside this large, filtered
+   SVG repainted the whole layer every frame (~18% CPU idle). */
+
+.hand {
+  font-family: var(--font-hand);
+  fill: var(--ink);
+}

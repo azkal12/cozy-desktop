@@ -1,0 +1,47 @@
+{
+  "theme": {
+    "type": "dropdown",
+    "text": "Tema papan",
+    "value": 0,
+    "items": ["ikuti aplikasi", "Mustard klasik", "Pink lembut", "Hijau sage", "Krem vanila", "Oranye hangat"],
+    "help": "Mengubah tema yang sama dengan Settings di aplikasi."
+  },
+  "ambience": {
+    "type": "dropdown",
+    "text": "Suasana",
+    "value": 0,
+    "items": ["ikuti aplikasi", "Pagi cerah", "Siang berawan", "Senja keemasan", "Petang hujan", "Malam hangat"],
+    "help": "Pemandangan jendela & pencahayaan papan."
+  },
+  "showCat": {
+    "type": "checkbox",
+    "text": "Tampilkan kucing",
+    "value": true
+  },
+  "motion": {
+    "type": "dropdown",
+    "text": "Animasi",
+    "value": 0,
+    "items": ["Penuh", "Hemat (hanya kucing bergerak)", "Minimal (diam)"],
+    "help": "Kurangi animasi untuk menghemat CPU."
+  },
+  "sound": {
+    "type": "checkbox",
+    "text": "Suara (suasana & lonceng timer)",
+    "value": false
+  },
+  "bottomInset": {
+    "type": "slider",
+    "text": "Ruang untuk taskbar (px)",
+    "value": 48,
+    "min": 0,
+    "max": 120,
+    "step": 1,
+    "help": "Papan tidak tertutup taskbar. 0 jika taskbar disembunyikan otomatis."
+  },
+  "openApp": {
+    "type": "button",
+    "text": "Aplikasi",
+    "value": "Buka Cozy Desktop"
+  }
+}

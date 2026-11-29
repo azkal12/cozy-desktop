@@ -1,0 +1,152 @@
+.card {
+  padding: 14px 16px 10px;
+  border-radius: 6px 6px 18px 6px;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(127, 156, 118, 0.18) 1.5px, transparent 2px) 0 0 / 16px 16px,
+    #F4F7EF;
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.count {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--sage-deep);
+}
+
+.more {
+  margin-left: auto;
+  margin-right: 92px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  color: #3F5E3A;
+}
+
+.list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: flex-start;
+  flex: 1;
+  overflow: hidden;
+}
+
+.chip {
+  max-width: 180px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 17px;
+  border: 2px dashed var(--hs);
+  background: var(--hc);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 140ms var(--ease), background-color 160ms var(--ease);
+}
+
+.chip:hover {
+  transform: translateY(-1px) rotate(-1deg);
+}
+
+.chipDone {
+  border-style: solid;
+  background: var(--hs);
+}
+
+.name {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.streak {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.moreChip {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 17px;
+  background: #FFFFFF;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.free {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  color: #8B9A80;
+}
+
+.emptyBtn {
+  margin-top: 12px;
+  height: 50px;
+  border-radius: 14px;
+  border: 2.5px dashed rgba(127, 156, 118, 0.7);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 15px;
+  color: #3F5E3A;
+}
+
+.emptyBtn:hover {
+  background: rgba(175, 196, 165, 0.2);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1.5px dashed rgba(127, 156, 118, 0.35);
+}
+
+.garden {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  color: #3F5E3A;
+}
+
+.garden:hover {
+  text-decoration: underline;
+}
+
+.week {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  color: rgba(74, 54, 38, 0.6);
+}

@@ -1,0 +1,14 @@
+{
+  "AppVersion": "2.0.0.0",
+  "Title": "Cozy Desktop",
+  "Thumbnail": "thumbnail.jpg",
+  "Preview": "preview.jpg",
+  "Desc": "Papan produktivitas scrapbook mustard dengan kucing virtual — wallpaper interaktif. Butuh aplikasi Cozy Desktop berjalan (boleh di tray) untuk menyimpan data.",
+  "Author": "Cozy Desktop",
+  "License": "",
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--pause-event true",
+  "IsAbsolutePath": false
+}

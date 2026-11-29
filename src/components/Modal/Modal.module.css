@@ -1,0 +1,67 @@
+.backdrop {
+  position: absolute;
+  inset: 0; /* window-sized: lives in #modal-root outside the scaled canvas */
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  /* plain tint, no backdrop-filter: a full-screen blur has to be recomputed whenever
+     anything behind it changes (e.g. the ticking timer) and was costly on the GPU */
+  background: rgba(74, 46, 20, 0.34);
+}
+
+.sheet {
+  position: relative;
+  max-height: 900px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 41px, rgba(169, 214, 229, 0.35) 41px 43px),
+    var(--paper);
+  box-shadow: 0 8px 10px rgba(74, 54, 38, 0.15), 0 40px 70px -16px rgba(74, 40, 10, 0.55);
+  border-top: 10px solid var(--accent);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  padding: 22px 26px 6px 30px;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink-soft);
+  padding-bottom: 4px;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.close:hover {
+  background: rgba(242, 181, 181, 0.5);
+  color: var(--ink);
+  transform: rotate(90deg);
+}
+
+.body {
+  padding: 6px 30px 28px;
+  overflow-y: auto;
+  user-select: text;
+}
+
+/* the sheet is designed in canvas units, so it gets the board's scale */
+.scaler {
+  transform-origin: 50% 50%;
+}

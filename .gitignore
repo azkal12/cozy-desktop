@@ -1,0 +1,9 @@
+node_modules/
+dist/
+screenshots/
+release/
+dist-wallpaper/
+# never commit a wallpaper connection key or local logs
+bridge-config.js
+*.log
+.env

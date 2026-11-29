@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Cozy Desktop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="stage">
+
+<!-- ============================================================
+     LAYER 1 — PEGBOARD + STATIC OBJECTS
+     ============================================================ -->
+<svg id="board" class="layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-peg" cx="900" cy="420" r="1250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2B24C" />
+      <stop offset=".6" stop-color="#E9A23B" />
+      <stop offset="1" stop-color="#D88F2B" />
+    </radialGradient>
+    <pattern id="p-holes" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="19" cy="20.2" r="4.6" fill="#FFE2A8" opacity=".35" />
+      <circle cx="19" cy="19" r="4.6" fill="#A8661C" opacity=".7" />
+      <circle cx="19" cy="18.2" r="3.4" fill="#7E4A12" opacity=".45" />
+    </pattern>
+
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D49A5E" />
+      <stop offset=".5" stop-color="#B9783E" />
+      <stop offset="1" stop-color="#9A5F2C" />
+    </linearGradient>
+    <linearGradient id="g-wood-h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A86A33" />
+      <stop offset=".5" stop-color="#C98B50" />
+      <stop offset="1" stop-color="#A26530" />
+    </linearGradient>
+    <linearGradient id="g-terra" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9623F" />
+      <stop offset=".45" stop-color="#E07D57" />
+      <stop offset="1" stop-color="#B9553A" />
+    </linearGradient>
+    <linearGradient id="g-radio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EE6A4F" />
+      <stop offset="1" stop-color="#C9432F" />
+    </linearGradient>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1EEE8" />
+      <stop offset=".5" stop-color="#C9C4BA" />
+      <stop offset="1" stop-color="#9F998E" />
+    </linearGradient>
+    <linearGradient id="g-sunset" x1="0" y1="470" x2="0" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7B2A0" />
+      <stop offset=".55" stop-color="#FBC98A" />
+      <stop offset="1" stop-color="#FFE3A6" />
+    </linearGradient>
+    <linearGradient id="g-sea" x1="0" y1="760" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6FB0BF" />
+      <stop offset="1" stop-color="#3F7F95" />
+    </linearGradient>
+    <linearGradient id="g-kraft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8B48A" />
+      <stop offset="1" stop-color="#B98F63" />
+    </linearGradient>
+    <linearGradient id="g-tape" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF3B8" stop-opacity=".85" />
+      <stop offset="1" stop-color="#FFE68A" stop-opacity=".85" />
+    </linearGradient>
+
+    <filter id="f-card" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="8" stdDeviation="7" flood-color="#6B3A0E" flood-opacity=".3" />
+    </filter>
+    <filter id="f-small" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#6B3A0E" flood-opacity=".3" />
+    </filter>
+
+    <!-- push pin -->
+    <g id="pin">
+      <ellipse cx="2" cy="5" rx="7" ry="4" fill="#6B3A0E" opacity=".25" />
+      <circle cx="0" cy="0" r="8" />
+      <circle cx="-2.5" cy="-2.5" r="2.6" fill="#FFFFFF" opacity=".55" />
+    </g>
+    <!-- pegboard hook -->
+    <g id="hook">
+      <circle cx="0" cy="0" r="5" fill="#5E3A16" />
+      <path d="M0 0 V14 Q0 22 8 22" fill="none" stroke="#D8D2C6" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+    <clipPath id="clip-mirror">
+      <path d="M1588 1000 V600 A112 112 0 0 1 1812 600 V1000Z" />
+    </clipPath>
+  </defs>
+
+  <!-- ---------- pegboard ---------- -->
+  <!-- oversized so extra board shows on any aspect ratio (see fitViewBox in board.js) -->
+  <rect x="-2000" y="-2000" width="5920" height="5080" fill="url(#g-peg)" />
+  <rect x="-2000" y="-2000" width="5920" height="5080" fill="url(#p-holes)" />
+
+  <!-- ---------- bunting ---------- -->
+  <g id="bunting"></g>
+
+  <!-- ---------- top shelf ---------- -->
+  <g>
+    <!-- brackets -->
+    <path d="M330 272 H352 V312 L330 290Z" fill="#8E5626" />
+    <path d="M948 272 H970 V290 L948 312Z" fill="#8E5626" />
+    <!-- plant -->
+    <g filter="url(#f-small)">
+      <path d="M352 196 C330 170 300 150 286 120 C312 128 340 150 356 186Z" fill="#5E9461" />
+      <path d="M360 192 C356 154 362 120 380 96 C390 130 382 164 368 194Z" fill="#7DB57A" />
+      <path d="M368 196 C392 166 420 150 452 146 C440 172 410 190 374 200Z" fill="#6BA66A" />
+      <path d="M350 200 C326 196 300 200 280 186 C300 176 330 182 352 194Z" fill="#8CC285" />
+      <path d="M372 200 C396 192 424 196 440 182 C430 204 400 210 374 206Z" fill="#5E9461" />
+      <path d="M322 198 H408 L398 250 H332Z" fill="url(#g-terra)" />
+      <rect x="316" y="192" width="98" height="14" rx="4" fill="#C95F3D" />
+    </g>
+    <!-- framed print -->
+    <g filter="url(#f-small)" transform="rotate(-4 470 250)">
+      <rect x="430" y="150" width="96" height="100" rx="4" fill="#FFF8EC" />
+      <rect x="440" y="160" width="76" height="72" fill="#F7B2A0" />
+      <circle cx="478" cy="206" r="16" fill="#FFE3A6" />
+      <path d="M440 232 V212 C456 204 470 214 486 206 C498 200 508 206 516 210 V232Z" fill="#6FB0BF" />
+    </g>
+    <!-- books -->
+    <g filter="url(#f-small)">
+      <rect x="548" y="168" width="24" height="82" rx="2" fill="#E0533D" />
+      <rect x="572" y="178" width="20" height="72" rx="2" fill="#FFF8EC" />
+      <rect x="592" y="160" width="26" height="90" rx="2" fill="#5D9AAE" />
+      <rect x="618" y="182" width="18" height="68" rx="2" fill="#F6C3C6" />
+      <g transform="rotate(14 636 250)"><rect x="636" y="176" width="20" height="74" rx="2" fill="#3A2F28" /></g>
+      <path d="M548 184 H572 M592 176 H618 M548 236 H572 M592 236 H618" stroke="#FFFFFF" stroke-width="2.5" opacity=".45" />
+    </g>
+    <!-- pen cup -->
+    <g filter="url(#f-small)">
+      <path d="M708 180 L700 128" stroke="#FDE68A" stroke-width="7" stroke-linecap="round" />
+      <path d="M720 180 L726 120" stroke="#5D9AAE" stroke-width="7" stroke-linecap="round" />
+      <path d="M732 180 L748 134" stroke="#E0533D" stroke-width="7" stroke-linecap="round" />
+      <path d="M700 128 L697 116" stroke="#3A2F28" stroke-width="3" stroke-linecap="round" />
+      <rect x="690" y="176" width="64" height="74" rx="10" fill="#FFF8EC" />
+      <path d="M690 206 H754" stroke="#F6C3C6" stroke-width="10" />
+    </g>
+    <!-- cactus -->
+    <g filter="url(#f-small)">
+      <rect x="796" y="150" width="34" height="70" rx="17" fill="#6BA66A" />
+      <rect x="776" y="172" width="18" height="34" rx="9" fill="#6BA66A" />
+      <path d="M790 196 H800" stroke="#6BA66A" stroke-width="10" stroke-linecap="round" />
+      <path d="M806 166 V206 M820 162 V210" stroke="#4E8A55" stroke-width="2" opacity=".6" />
+      <circle cx="813" cy="148" r="6" fill="#F6C3C6" />
+      <path d="M786 206 H840 L832 250 H794Z" fill="#5D9AAE" />
+    </g>
+    <!-- jar candle -->
+    <g filter="url(#f-small)">
+      <rect x="874" y="186" width="52" height="64" rx="10" fill="#FFF3DC" opacity=".9" />
+      <rect x="874" y="210" width="52" height="40" rx="8" fill="#FDE68A" />
+      <path d="M900 206 V196" stroke="#3A2F28" stroke-width="2" />
+      <path d="M900 194 C894 186 900 176 902 172 C906 180 908 188 900 194Z" fill="#F7A23B" />
+      <rect x="870" y="180" width="60" height="10" rx="4" fill="#B9783E" />
+    </g>
+    <!-- plank -->
+    <rect x="290" y="250" width="720" height="24" rx="4" fill="url(#g-wood)" filter="url(#f-card)" />
+    <rect x="290" y="250" width="720" height="4" rx="2" fill="#E6B47D" />
+  </g>
+
+  <!-- ---------- to-do clipboard ---------- -->
+  <g filter="url(#f-card)" transform="rotate(-2 360 640)">
+    <rect x="160" y="340" width="400" height="600" rx="22" fill="url(#g-wood)" />
+    <rect x="186" y="380" width="348" height="534" rx="6" fill="#FFF8EC" />
+    <rect x="186" y="380" width="348" height="78" rx="6" fill="#F6B9BE" />
+    <rect x="186" y="440" width="348" height="18" fill="#F6B9BE" />
+    <text x="360" y="433" text-anchor="middle" class="hand" font-size="40" font-weight="700">to-do hari ini</text>
+    <g id="todo-rows"></g>
+    <text x="252" y="519" class="hand muted" font-size="24">belum ada tugas</text>
+    <!-- clip -->
+    <rect x="290" y="318" width="140" height="56" rx="12" fill="url(#g-metal)" />
+    <rect x="320" y="332" width="80" height="14" rx="7" fill="#7E776C" />
+    <rect x="300" y="362" width="120" height="8" rx="4" fill="#8F897F" />
+  </g>
+
+  <!-- ---------- sticky notes ---------- -->
+  <g filter="url(#f-card)" transform="rotate(-5 705 640)">
+    <path d="M612 548 H798 V720 L770 738 H612Z" fill="#FDE68A" />
+    <path d="M798 720 L770 738 L774 716Z" fill="#E9C85A" />
+    <text x="634" y="616" class="hand" font-size="30">jangan lupa</text>
+    <text x="634" y="660" class="hand" font-size="30">minum air ya</text>
+    <path d="M748 690 C748 690 734 706 734 714 A14 14 0 0 0 762 714 C762 706 748 690 748 690Z" fill="#5D9AAE" />
+  </g>
+  <use href="#pin" x="704" y="562" fill="#E0533D" />
+
+  <g filter="url(#f-card)" transform="rotate(6 912 690)">
+    <rect x="826" y="604" width="176" height="172" fill="#F9C5D1" />
+    <text x="914" y="668" text-anchor="middle" class="hand" font-size="25">kamu sudah</text>
+    <text x="914" y="706" text-anchor="middle" class="hand" font-size="25">hebat hari ini</text>
+    <path d="M940 728 C940 720 928 716 922 724 C916 716 904 720 904 728 C904 740 922 750 922 750 C922 750 940 740 940 728Z" fill="#E0533D" />
+  </g>
+  <use href="#pin" x="912" y="618" fill="#5D9AAE" />
+
+  <!-- ---------- jurnal notebook ---------- -->
+  <g filter="url(#f-card)" transform="rotate(-3 900 920)">
+    <rect x="800" y="830" width="196" height="186" rx="10" fill="url(#g-kraft)" />
+    <rect x="800" y="830" width="20" height="186" rx="6" fill="#9E7449" />
+    <rect x="846" y="884" width="118" height="54" rx="8" fill="#FFF8EC" stroke="#E0533D" stroke-width="3" />
+    <text x="905" y="921" text-anchor="middle" class="hand" font-size="32" font-weight="700">jurnal</text>
+    <rect x="968" y="830" width="9" height="186" fill="#3A2F28" opacity=".85" />
+  </g>
+
+  <!-- ---------- cat sticker ---------- -->
+  <g filter="url(#f-small)">
+    <g stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" fill="#FFFFFF">
+      <path d="M628 1000 C620 960 640 930 676 926 C712 930 730 960 724 1000Z" />
+      <circle cx="676" cy="902" r="34" />
+      <path d="M648 884 L646 852 L670 872Z M704 884 L706 852 L682 872Z" />
+      <path d="M720 990 C760 990 770 960 752 944" fill="none" stroke-width="22" stroke-linecap="round" />
+    </g>
+    <path d="M720 990 C760 990 770 960 752 944" fill="none" stroke="#3A2F28" stroke-width="10" stroke-linecap="round" />
+    <path d="M628 1000 C620 960 640 930 676 926 C712 930 730 960 724 1000Z" fill="#3A2F28" />
+    <circle cx="676" cy="902" r="34" fill="#3A2F28" />
+    <path d="M648 884 L646 852 L670 872Z M704 884 L706 852 L682 872Z" fill="#3A2F28" />
+    <path d="M652 870 L651 860 L662 868Z M700 870 L701 860 L690 868Z" fill="#F6B9BE" />
+    <path d="M660 902 Q665 907 670 902 M682 902 Q687 907 692 902" fill="none" stroke="#FFF8EC" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M673 912 L679 912 L676 916Z" fill="#F6B9BE" />
+    <circle cx="656" cy="914" r="5" fill="#F6B9BE" opacity=".6" />
+    <circle cx="696" cy="914" r="5" fill="#F6B9BE" opacity=".6" />
+  </g>
+
+  <!-- ---------- timer radio "fokus fiu" ---------- -->
+  <g filter="url(#f-card)">
+    <path d="M1618 82 Q1618 40 1660 40 H1760 Q1802 40 1802 82" fill="none" stroke="#3A2F28" stroke-width="10" stroke-linecap="round" />
+    <rect x="1556" y="76" width="308" height="340" rx="34" fill="url(#g-radio)" />
+    <rect x="1556" y="76" width="308" height="10" rx="5" fill="#F5866D" opacity=".7" />
+    <rect x="1640" y="98" width="140" height="40" rx="20" fill="#FFF8EC" />
+    <text x="1710" y="127" text-anchor="middle" class="hand" font-size="26" font-weight="700">fokus fiu</text>
+    <rect x="1584" y="152" width="252" height="116" rx="18" fill="#3A2F28" />
+    <rect x="1592" y="160" width="236" height="100" rx="14" fill="#FFF4DE" />
+    <text x="1710" y="238" text-anchor="middle" class="ui" font-size="78" font-weight="800" letter-spacing="2">25:00</text>
+    <g id="speaker" fill="#9E3424"></g>
+    <circle cx="1762" cy="318" r="22" fill="#FFF8EC" />
+    <path d="M1755 306 L1773 318 L1755 330Z" fill="#E0533D" />
+    <circle cx="1820" cy="318" r="22" fill="#3A2F28" />
+    <rect x="1812" y="309" width="16" height="18" rx="2" fill="#FFF8EC" />
+    <rect x="1740" y="360" width="104" height="24" rx="12" fill="#9E3424" />
+    <text x="1792" y="378" text-anchor="middle" class="ui" font-size="15" font-weight="700" style="fill:#FFE3D6">25 / 5 menit</text>
+    <rect x="1590" y="416" width="40" height="12" rx="4" fill="#3A2F28" />
+    <rect x="1790" y="416" width="40" height="12" rx="4" fill="#3A2F28" />
+  </g>
+
+  <!-- ---------- arched mirror with sunset ---------- -->
+  <g filter="url(#f-card)">
+    <path d="M1570 1010 V600 A130 130 0 0 1 1830 600 V1010Z" fill="url(#g-wood-h)" />
+  </g>
+  <g clip-path="url(#clip-mirror)">
+    <rect x="1580" y="470" width="240" height="540" fill="url(#g-sunset)" />
+    <circle cx="1700" cy="770" r="46" fill="#FFF1C9" />
+    <circle cx="1700" cy="770" r="80" fill="#FFF1C9" opacity=".3" />
+    <ellipse cx="1650" cy="560" rx="40" ry="8" fill="#FFFFFF" opacity=".5" />
+    <ellipse cx="1760" cy="600" rx="34" ry="6" fill="#FFFFFF" opacity=".45" />
+    <rect x="1580" y="770" width="240" height="240" fill="url(#g-sea)" />
+    <g stroke="#FFE3A6" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <line x1="1666" y1="790" x2="1734" y2="790" />
+      <line x1="1678" y1="812" x2="1722" y2="812" />
+      <line x1="1688" y1="834" x2="1712" y2="834" />
+    </g>
+    <path d="M1588 900 C1640 880 1700 910 1812 890 V1000 H1588Z" fill="#F3D7A8" />
+    <path d="M1596 610 L1640 560 L1650 572 L1604 624Z" fill="#FFFFFF" opacity=".25" />
+  </g>
+  <path d="M1588 1000 V600 A112 112 0 0 1 1812 600 V1000" fill="none" stroke="#8E5626" stroke-width="3" opacity=".5" />
+
+  <!-- ---------- floor plant (bottom right) ---------- -->
+  <g filter="url(#f-card)">
+    <path d="M1832 900 C1806 860 1786 812 1790 760 C1814 800 1832 850 1840 896Z" fill="#5E9461" />
+    <path d="M1844 896 C1838 840 1846 780 1872 732 C1886 790 1872 850 1854 900Z" fill="#7DB57A" />
+    <path d="M1856 900 C1880 860 1908 830 1930 820 C1926 860 1894 890 1862 906Z" fill="#6BA66A" />
+    <path d="M1828 904 C1796 896 1766 900 1742 880 C1770 866 1804 878 1832 896Z" fill="#8CC285" />
+    <path d="M1838 892 C1820 840 1818 800 1830 770" fill="none" stroke="#4E8A55" stroke-width="2" opacity=".6" />
+    <path d="M1772 904 H1912 L1896 1060 H1788Z" fill="url(#g-terra)" />
+    <rect x="1764" y="896" width="156" height="22" rx="6" fill="#C95F3D" />
+    <path d="M1784 960 H1900" stroke="#FFF8EC" stroke-width="4" opacity=".5" stroke-dasharray="10 10" />
+  </g>
+</svg>
+
+<!-- ============================================================
+     LAYER 2 — LIVE (date/time, calendar, cards, hanging photos)
+     ============================================================ -->
+<svg id="live" class="layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+
+  <!-- date + time pills -->
+  <g filter="url(#f-small)">
+    <rect x="70" y="50" width="352" height="62" rx="31" fill="#FFF8EC" />
+    <rect x="434" y="50" width="136" height="62" rx="31" fill="#3A2F28" />
+  </g>
+  <circle cx="106" cy="81" r="13" fill="none" stroke="#E0533D" stroke-width="3" />
+  <path d="M106 73 V81 L112 85" fill="none" stroke="#E0533D" stroke-width="3" stroke-linecap="round" />
+  <text id="date-text" x="132" y="91" class="ui" font-size="27" font-weight="600">&#8203;</text>
+  <text id="time-text" x="502" y="93" text-anchor="middle" class="ui" font-size="32" font-weight="700" fill="#FFF8EC" style="fill:#FFF8EC">--:--</text>
+
+  <!-- calendar -->
+  <g filter="url(#f-card)">
+    <rect x="1040" y="72" width="460" height="588" rx="12" fill="#FFF8EC" />
+    <path d="M1040 84 Q1040 72 1052 72 H1488 Q1500 72 1500 84 V164 H1040Z" fill="#E0533D" />
+  </g>
+  <g id="rings"></g>
+  <text id="cal-month" x="1068" y="140" class="hand" font-size="46" font-weight="700" style="fill:#FFF8EC">&#8203;</text>
+  <text id="cal-year" x="1474" y="138" text-anchor="end" class="ui" font-size="28" font-weight="700" style="fill:#FFE3D6">&#8203;</text>
+  <g id="cal-grid"></g>
+  <line x1="1064" y1="520" x2="1476" y2="520" stroke="#E8D9C4" stroke-width="2" />
+  <rect x="1064" y="536" width="104" height="34" rx="17" fill="#3A2F28" />
+  <text x="1116" y="560" text-anchor="middle" class="hand" font-size="22" font-weight="700" style="fill:#FFF8EC">agenda</text>
+  <line x1="1064" y1="602" x2="1476" y2="602" stroke="#E8D9C4" stroke-width="2" stroke-dasharray="6 6" />
+  <line x1="1064" y1="636" x2="1476" y2="636" stroke="#E8D9C4" stroke-width="2" stroke-dasharray="6 6" />
+  <text x="1184" y="562" class="hand muted" font-size="22">belum ada agenda</text>
+
+  <!-- flower card "pelan-pelan" -->
+  <g filter="url(#f-card)" transform="rotate(-4 1150 830)">
+    <rect x="1050" y="694" width="200" height="268" rx="10" fill="#F6C3C6" />
+    <rect x="1066" y="710" width="168" height="180" rx="6" fill="#FFF8EC" />
+    <path d="M1150 880 C1148 840 1152 810 1150 790" stroke="#5E9461" stroke-width="5" fill="none" />
+    <path d="M1150 850 C1170 836 1186 840 1192 846 C1180 858 1164 858 1150 850Z" fill="#7DB57A" />
+    <path d="M1150 830 C1130 818 1114 822 1108 828 C1120 840 1136 840 1150 830Z" fill="#6BA66A" />
+    <g id="daisy" fill="#FFFFFF" stroke="#F2A7B0" stroke-width="1.5"></g>
+    <circle cx="1150" cy="770" r="15" fill="#F7B53B" />
+    <circle cx="1146" cy="766" r="5" fill="#FFE3A6" />
+    <text x="1150" y="934" text-anchor="middle" class="hand" font-size="32" font-weight="700">pelan-pelan</text>
+  </g>
+  <rect x="1112" y="680" width="80" height="28" fill="url(#g-tape)" transform="rotate(-8 1152 694)" />
+
+  <!-- progress card -->
+  <g filter="url(#f-card)" transform="rotate(3 1390 800)">
+    <rect x="1280" y="712" width="222" height="178" rx="16" fill="#A8D3E0" />
+    <text x="1302" y="760" class="hand" font-size="34" font-weight="700">progress</text>
+    <text x="1302" y="788" class="ui" font-size="16" font-weight="600" style="fill:#2F5F6E">minggu ini</text>
+    <g id="week-dots"></g>
+  </g>
+  <use href="#pin" x="1392" y="722" fill="#FDE68A" />
+
+  <!-- hanging photo string -->
+  <use href="#hook" x="584" y="322" />
+  <use href="#hook" x="1004" y="322" />
+  <path d="M592 344 Q794 392 1012 344" fill="none" stroke="#FFF8EC" stroke-width="2.5" />
+  <g class="sway">
+    <g filter="url(#f-small)" transform="rotate(-5 668 360)">
+      <rect x="620" y="360" width="104" height="124" rx="3" fill="#FFFFFF" />
+      <rect x="630" y="370" width="84" height="84" fill="#FBC98A" />
+      <circle cx="690" cy="396" r="12" fill="#FFF1C9" />
+      <path d="M630 454 V424 L656 404 L680 428 L696 416 L714 432 V454Z" fill="#5E9461" />
+    </g>
+    <rect x="662" y="350" width="12" height="26" rx="3" fill="#C98B50" transform="rotate(-5 668 360)" />
+  </g>
+  <g class="sway b">
+    <g filter="url(#f-small)" transform="rotate(4 796 372)">
+      <rect x="744" y="374" width="104" height="124" rx="3" fill="#FFFFFF" />
+      <rect x="754" y="384" width="84" height="84" fill="#A8D3E0" />
+      <path d="M754 440 C776 430 796 448 838 436 V468 H754Z" fill="#5D9AAE" />
+      <path d="M754 452 C780 446 804 458 838 450 V468 H754Z" fill="#F3D7A8" />
+      <ellipse cx="780" cy="402" rx="16" ry="5" fill="#FFFFFF" opacity=".8" />
+    </g>
+    <rect x="790" y="364" width="12" height="26" rx="3" fill="#C98B50" transform="rotate(4 796 372)" />
+  </g>
+  <g class="sway c">
+    <g filter="url(#f-small)" transform="rotate(-3 922 362)">
+      <rect x="870" y="362" width="104" height="124" rx="3" fill="#FFFFFF" />
+      <rect x="880" y="372" width="84" height="84" fill="#F6C3C6" />
+      <circle cx="922" cy="414" r="26" fill="#FFF8EC" />
+      <path d="M922 402 C916 394 904 398 906 408 C908 418 922 426 922 426 C922 426 936 418 938 408 C940 398 928 394 922 402Z" fill="#E0533D" />
+    </g>
+    <rect x="916" y="352" width="12" height="26" rx="3" fill="#C98B50" transform="rotate(-3 922 362)" />
+  </g>
+</svg>
+
+<div class="vignette"></div>
+<div class="grain"></div>
+</div>
+<div class="drag"></div>
+
+<script src="board.js"></script>
+</body>
+</html>
